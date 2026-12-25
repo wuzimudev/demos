@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antump: an ant adventure you play together (landing page demo)</title>
+<meta name="description" content="Demo of a fast landing page for Antump: readable in under a second, game files load only when you tap play.">
+<style>
+  :root {
+    --soil: #1d1710; --soil-2: #2a2117; --leaf: #8fd14f; --leaf-deep: #4c8a1f;
+    --sun: #ffc94a; --ink: #f4efe6; --muted: #b9ad9a; --line: #3b2f21;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--soil); color: var(--ink);
+    font: 17px/1.55 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  }
+  a { color: var(--leaf); }
+  .demo-note {
+    background: var(--sun); color: #2a1d00; font-size: 14px; text-align: center; padding: 8px 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  .hero { padding: 44px 0 36px; display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 760px) { .hero { grid-template-columns: 1.1fr .9fr; padding: 72px 0 56px; } }
+  .kicker { color: var(--leaf); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: clamp(34px, 7vw, 58px); line-height: 1.04; margin: 10px 0 14px; text-wrap: balance; }
+  .lede { color: var(--muted); font-size: 19px; max-width: 34em; margin: 0 0 24px; }
+  .play {
+    display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer;
+    background: var(--leaf); color: #12240a; font: inherit; font-weight: 800; font-size: 20px;
+    padding: 16px 30px; border-radius: 999px; text-decoration: none;
+    box-shadow: 0 6px 0 var(--leaf-deep); transition: transform .08s, box-shadow .08s;
+  }
+  .play:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--leaf-deep); }
+  .play:active { transform: translateY(6px); box-shadow: 0 0 0 var(--leaf-deep); }
+  .play:focus-visible, .copy:focus-visible, a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .size { display: block; color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .scene { background: linear-gradient(#27361a, #1b2612 60%, #171108); border-radius: 24px; border: 1px solid var(--line); overflow: hidden; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .ant { animation: walk 5s ease-in-out infinite; transform-origin: center; }
+  .leg { animation: leg .5s ease-in-out infinite alternate; transform-origin: top; transform-box: fill-box; }
+  .leg:nth-child(even) { animation-delay: .25s; }
+  .flame { animation: flick .18s linear infinite alternate; transform-origin: right center; transform-box: fill-box; }
+  @keyframes walk { 0%, 100% { transform: translate(-14px, 0); } 50% { transform: translate(14px, -6px); } }
+  @keyframes leg { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes flick { from { transform: scaleX(.75); } to { transform: scaleX(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .ant, .leg, .flame { animation: none; } }
+
+  section { padding: 34px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 18px; }
+  .places { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 0; margin: 0; list-style: none; }
+  .places li { background: var(--soil-2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .places b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .places span { color: var(--muted); font-size: 15px; }
+  .swatch { height: 78px; border-radius: 12px; margin-bottom: 14px; }
+  .garden { background: radial-gradient(circle at 30% 70%, #ff8fb1 0 9px, transparent 10px), radial-gradient(circle at 70% 40%, #ffd34d 0 8px, transparent 9px), linear-gradient(#3f7a24, #25501a); }
+  .yard { background: repeating-linear-gradient(100deg, #4d8f2b 0 6px, #3d7622 6px 12px); }
+  .street { background: repeating-linear-gradient(90deg, transparent 0 26px, #f4efe6 26px 44px, transparent 44px 70px) center / auto 5px no-repeat, #3a3a3f; }
+  .drain { background: repeating-linear-gradient(90deg, #0d1114 0 10px, #2b3338 10px 16px); }
+
+  .ca { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--soil-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .ca code { font: 15px/1.4 ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; flex: 1 1 260px; color: var(--ink); }
+  .copy { border: 1px solid var(--leaf); background: transparent; color: var(--leaf); font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 18px 0 0; list-style: none; }
+  .links a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--soil-2); }
+  .links a:hover { border-color: var(--leaf); }
+  .warn { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  footer { color: var(--muted); font-size: 14px; padding: 28px 0 48px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<p class="demo-note" style="margin:0"><b>Demo, not the official site.</b> Built by Wuzimu to show Antump a faster first screen. Artwork here is a stand-in drawn in code; yours would replace it.</p>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Play free in your browser</div>
+      <h1>You are a 2 cm ant with a rocket.</h1>
+      <p class="lede">Hatch in an ant nest, strap on a rocket, collect sci-fi gear and explore a huge real world with other ants.</p>
+      <a class="play" id="play" href="https://antump.fun/" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>
+        Play Antump
+      </a>
+      <span class="size">The game is about 23 MB. It starts downloading only after you tap play.</span>
+    </div>
+
+    <div class="scene" role="img" aria-label="An ant with a small rocket on its back walking past a blade of grass">
+      <svg viewBox="0 0 400 300">
+        <circle cx="330" cy="60" r="28" fill="#ffc94a" opacity=".9"/>
+        <path d="M0 240 Q100 215 200 236 T400 228 V300 H0z" fill="#3a2a17"/>
+        <path d="M60 240 Q52 150 86 84 Q78 160 84 240z" fill="#5fa832"/>
+        <path d="M96 240 Q110 170 150 128 Q124 186 120 240z" fill="#4c8a1f"/>
+        <path d="M318 236 Q330 170 310 118 Q346 170 342 236z" fill="#5fa832"/>
+        <g class="ant">
+          <g stroke="#120d08" stroke-width="5" stroke-linecap="round" fill="none">
+            <path class="leg" d="M176 204 l-14 30"/><path class="leg" d="M200 206 l-2 32"/>
+            <path class="leg" d="M222 204 l14 30"/><path class="leg" d="M188 206 l-10 32"/>
+            <path class="leg" d="M212 206 l10 32"/><path class="leg" d="M232 200 l22 30"/>
+            <path d="M262 168 q14 -26 30 -22"/><path d="M270 174 q22 -18 36 -8"/>
+          </g>
+          <ellipse cx="150" cy="190" rx="34" ry="24" fill="#22170d"/>
+          <ellipse cx="204" cy="192" rx="24" ry="17" fill="#2b1d10"/>
+          <circle cx="252" cy="182" r="20" fill="#22170d"/>
+          <circle cx="260" cy="178" r="5" fill="#f4efe6"/><circle cx="261" cy="178" r="2.2" fill="#120d08"/>
+          <rect x="170" y="150" width="62" height="22" rx="11" fill="#d7dde2"/>
+          <path d="M232 150 q18 11 0 22z" fill="#e2503a"/>
+          <rect x="186" y="156" width="14" height="10" rx="3" fill="#6fc3ff"/>
+          <path class="flame" d="M170 153 q-34 8 -44 8 q10 0 44 8z" fill="#ffc94a"/>
+          <path d="M196 172 v8 M214 172 v8" stroke="#8a949b" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where you'll go</h2>
+    <ul class="places">
+      <li><div class="swatch garden"></div><b>Garden</b><span>Petals the size of rooftops.</span></li>
+      <li><div class="swatch yard"></div><b>Backyard</b><span>Grass like a forest. Mind the sprinkler.</span></li>
+      <li><div class="swatch street"></div><b>Street</b><span>Fast, loud and very wide.</span></li>
+      <li><div class="swatch drain"></div><b>Storm drain</b><span>Dark, and not empty.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="token">
+    <h2 id="token">Token and official links</h2>
+    <div class="ca">
+      <code id="ca">YOUR-CONTRACT-ADDRESS-GOES-HERE</code>
+      <button class="copy" id="copy" type="button">Copy address</button>
+    </div>
+    <p class="warn">Only trust the address shown on this page. Placeholder in this demo: I did not want to print an address I had not confirmed with you.</p>
+    <ul class="links">
+      <li><a href="https://x.com/antumplay" rel="noopener">X: @antumplay</a></li>
+      <li><a href="https://t.me/antumpchannel" rel="noopener">Telegram channel</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  This whole page is one file under 10 KB with no images, fonts or trackers to download. Game description taken from antump.fun. Not affiliated with Antump.
+</footer>
+
+<script>
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('ca').textContent.trim();
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+    catch { btn.textContent = 'Select and copy'; }
+    setTimeout(() => (btn.textContent = 'Copy address'), 1600);
+  });
+</script>
+</body>
+</html>

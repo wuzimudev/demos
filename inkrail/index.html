@@ -1,0 +1,23 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Inkrail alert bot: demo output</title><style>body{margin:0;background:#14110d;color:#f4efe6;font:17px/1.55 ui-rounded,system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.15}h2{margin-top:36px;color:#8fd14f}.note{background:#ffc94a;color:#2a1d00;padding:8px 16px;text-align:center;font-size:14px;margin:0}.who{color:#b9ad9a;font-size:14px;margin:22px 0 6px}.msg{background:#221b13;border:1px solid #3b2f21;border-radius:14px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0}a{color:#8fd14f}li{margin:4px 0}</style></head><body><p class='note'><b>Unofficial demo.</b> Built by Wuzimu for Inkrail. Not affiliated. It has not posted to a real Telegram chat yet.</p><main><h1>Inkrail alert bot: sample output</h1><p>Generated 2026-12-25T06:21:28.841Z from 8 tokens in Inkrail&#x27;s public directory. Nothing here is invented: each alert is what the bot posts when a token reaches that step. The alerts below are replayed from where each token stands today, not captured live as they happened.</p><h2>Alerts</h2><p class='who'>bot, when a token launches</p><pre class='msg'>New launch: INKINU (Ink inu)
+Curve: 1.05 of 85 SOL
+Mint: Cjuwfp9BzPopBmq26inovBobLeNuztf4Sxx2aNKZmRH5
+https://www.inkrail.fun/token/Cjuwfp9BzPopBmq26inovBobLeNuztf4Sxx2aNKZmRH5</pre><p>No token is at 90% of its threshold right now, so there is no real &quot;close to graduating&quot; alert to show.</p><p class='who'>bot, when a token graduates on Solana</p><pre class='msg'>Graduated on Solana: RAIL (Inkrail)
+Pool: AVPek1VAbJBtMmAQEwRFyZmjisKg8VeqDZJ6mLb6F738
+https://solscan.io/token/BHpznM3keSTmC7KvQCRxYGhVMqV7NXcBfriMWouuARNx</pre><p class='who'>bot, when it goes live on Ink</p><pre class='msg'>Live on Ink: RAIL (Inkrail)
+Ink pool: 0xb84775b7913271e73df6450d493d0955227d13c44b21c0ebace5f645a36b9100
+Solana pool: AVPek1VAbJBtMmAQEwRFyZmjisKg8VeqDZJ6mLb6F738
+https://www.inkrail.fun/token/BHpznM3keSTmC7KvQCRxYGhVMqV7NXcBfriMWouuARNx</pre><h2>Commands</h2><p class='who'>you: /start</p><pre class='msg'>Inkrail alerts (unofficial demo).
+I post when a token launches, nears its graduation threshold, graduates on Solana, and goes live on Ink.
+
+/top  closest to graduating
+/token &lt;symbol or mint&gt;  where one token stands
+/watch &lt;symbol or mint&gt;  alerts for that token only
+/all  alerts for every token again</pre><p class='who'>you: /top</p><pre class='msg'>Closest to graduating:
+1. ICAT: 3.46 of 85 SOL (4%)
+2. INKEPE: 2.50 of 85 SOL (3%)
+3. INKINU: 1.05 of 85 SOL (1%)
+4. ISINU: 0.58 of 85 SOL (1%)
+5. INKZILLA: 0.30 of 85 SOL (0%)</pre><p class='who'>you: /token INKINU</p><pre class='msg'>INKINU (Ink inu) is on the bonding curve.
+Curve: 1.05 of 85 SOL (1%)
+Last 24h on Solana: 31 buys, 33 sells
+https://www.inkrail.fun/token/Cjuwfp9BzPopBmq26inovBobLeNuztf4Sxx2aNKZmRH5</pre><p class='who'>you: /watch INKINU</p><pre class='msg'>Watching INKINU only. /all switches back to every token.</pre><p class='who'>you: /all</p><pre class='msg'>Alerts are on for every token.</pre><p class='who'>you: /token NOPE</p><pre class='msg'>I can&#x27;t find that token on Inkrail. Send the symbol or the mint.</pre><h2>Self-check</h2><ul><li>pass: no change, no alert</li><li>pass: new mint gives a launch alert</li><li>pass: crossing 90% gives one alert</li><li>pass: a pool appearing gives a graduation alert</li><li>pass: Ink pool appearing gives graduation and Ink alerts</li></ul><h2>How it works</h2><p>It reads Inkrail's public directory every 30 seconds and posts when something changes. Read-only: no keys, no wallet.</p></main></body></html>
